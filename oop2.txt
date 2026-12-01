@@ -1,0 +1,230 @@
+Q1
+
+import 'dart:math';
+
+class GeometricObject {
+  String color = "white";
+  bool filled = false;
+
+  GeometricObject();
+
+  GeometricObject.custom(String c, bool f) {
+    color = c;
+    filled = f;
+  }
+
+  String toString() {
+    return "color = $color, filled = $filled";
+  }
+}
+
+class Triangle extends GeometricObject {
+  double side1 = 1.0;
+  double side2 = 1.0;
+  double side3 = 1.0;
+
+  Triangle();
+
+  Triangle.sides(double a, double b, double c) {
+    side1 = a;
+    side2 = b;
+    side3 = c;
+  }
+
+  double getArea() {
+    double s = (side1 + side2 + side3) / 2;
+    double area = sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    return area;
+  }
+
+  double getPerimeter() {
+    return side1 + side2 + side3;
+  }
+
+  String toString() {
+    return "Triangle: side1 = $side1, side2 = $side2, side3 = $side3";
+  }
+}
+
+class Rectangle extends GeometricObject {
+  double height = 1.0;
+  double width = 1.0;
+
+  Rectangle();
+
+  Rectangle.full(double w, double h, String c, bool f) : super.custom(c, f) {
+    width = w;
+    height = h;
+  }
+
+  double getArea() {
+    return width * height;
+  }
+
+  double getPerimeter() {
+    return (width + height) * 2;
+  }
+
+  String toString() {
+    return "Rectangle: height = $height, width = $width";
+  }
+}
+
+void main() {
+  Triangle t = Triangle.sides(3, 4, 5);
+  print(t);
+  print(t.getArea());
+  print(t.getPerimeter());
+
+  Rectangle r = Rectangle.full(4, 5, "red", true);
+  print(r);
+  print(r.getArea());
+  print(r.getPerimeter());
+  print(r.color);
+
+  Rectangle r2 = Rectangle();
+  print(r2.color);
+  print(r2.filled);
+}
+
+
+Q2
+
+class Person {
+  String name;
+  String address;
+
+  Person(this.name, this.address);
+
+  String toString() {
+    return "$name($address)";
+  }
+}
+
+class Student extends Person {
+  int numCourses = 0;
+  List<String> courses = [];
+  List<int> grades = [];
+
+  Student(String name, String address) : super(name, address);
+
+  String toString() {
+    return "Student: $name($address)";
+  }
+
+  void addCourseGrade(String course, int grade) {
+    courses.add(course);
+    grades.add(grade);
+    numCourses++;
+  }
+
+  void printGrades() {
+    for (int i = 0; i < courses.length; i++) {
+      print(courses[i] + " " + grades[i].toString());
+    }
+  }
+
+  double getAverageGrades() {
+    int sum = 0;
+    for (int i = 0; i < grades.length; i++) {
+      sum += grades[i];
+    }
+    return sum / grades.length;
+  }
+}
+
+class Teacher extends Person {
+  int numCourses = 0;
+  List<String> courses = [];
+
+  Teacher(String name, String address) : super(name, address);
+
+  String toString() {
+    return "Teacher: $name($address)";
+  }
+
+  bool addCourse(String course) {
+    if (courses.contains(course)) {
+      return false;
+    }
+    courses.add(course);
+    numCourses++;
+    return true;
+  }
+
+  bool removeCourse(String course) {
+    if (courses.contains(course)) {
+      courses.remove(course);
+      numCourses--;
+      return true;
+    }
+    return false;
+  }
+}
+
+void main() {
+  Student s = Student("Omar", "Cairo");
+  print(s);
+  s.addCourseGrade("Math", 90);
+  s.addCourseGrade("Dart", 85);
+  s.printGrades();
+  print(s.getAverageGrades());
+
+  Teacher t = Teacher("Ahmed", "Giza");
+  print(t);
+  print(t.addCourse("Math"));
+  print(t.addCourse("Math"));
+  print(t.removeCourse("Math"));
+  print(t.removeCourse("Science"));
+}
+
+
+Q3
+
+abstract class Shape {
+  String color;
+
+  Shape(this.color);
+
+  double getArea();
+  String toString();
+}
+
+class Rectangle extends Shape {
+  int length;
+  int width;
+
+  Rectangle(String color, this.length, this.width) : super(color);
+
+  double getArea() {
+    return length * width * 1.0;
+  }
+
+  String toString() {
+    return "Rectangle $length x $width ($color)";
+  }
+}
+
+class Triangle extends Shape {
+  int base;
+  int height;
+
+  Triangle(String color, this.base, this.height) : super(color);
+
+  double getArea() {
+    return 0.5 * base * height;
+  }
+
+  String toString() {
+    return "Triangle base $base height $height ($color)";
+  }
+}
+
+void main() {
+  List<Shape> shapes = [Rectangle("red", 4, 5), Triangle("blue", 6, 3)];
+
+  for (int i = 0; i < shapes.length; i++) {
+    print(shapes[i]);
+    print(shapes[i].getArea());
+  }
+}
